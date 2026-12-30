@@ -1,6 +1,13 @@
 from openpyxl import Workbook, load_workbook
+import pdfplumber
 
-def create_excel_file(file_path):
+
+with pdfplumber.open('WH_ContractNote_NT2210268.pdf') as pdf:
+    first_page = pdf.pages[0]
+    text = first_page.extract_text()
+    print(text)
+    
+# def create_excel_file(file_path):
     # Create a new workbook and select the active worksheet
     workbook = Workbook()
     sheet = workbook.active
@@ -33,4 +40,4 @@ def create_excel_file(file_path):
     # Save the workbook to the specified file path
     workbook.save(file_path)
     
-create_excel_file('Stock_data.xlsx')
+# create_excel_file('Stock_data.xlsx')
